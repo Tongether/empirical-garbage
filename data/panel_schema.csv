@@ -1,0 +1,25 @@
+column_name,type,required,description,source
+city_id,string,yes,6-digit NBS prefecture code (or county code in Track B),CNRDS_CCSD / NBS
+city_name,string,yes,Standardized city name without suffix discrepancy (e.g. 贵阳),CNRDS_CCSD
+province,string,yes,Province name,CNRDS_CCSD
+year,int,yes,Calendar year (2010-2023),Panel grid
+entry_year_sb,int,yes,First Starbucks store opening year (NaN/0 if never treated by 2023),coffee_entry_verified.csv
+entry_year_lk,int,yes,First Luckin store opening year (NaN/0 if never treated by 2023),coffee_entry_verified.csv
+lk_wave,string,no,Luckin entry wave (core_2018_2019 / franchise_2021_2022 / other),Derived
+entry_year_placebo,int,no,Placebo brand first store year (e.g. Mixue/KFC/Heytea),Optional
+new_tech_I,float,yes,New enterprise registrations in GB/T 4754 section I (excl. sole proprietors),CNRDS_RICE
+new_tech_M,float,yes,New enterprise registrations in GB/T 4754 section M (excl. sole proprietors),CNRDS_RICE
+new_tech_firms,float,yes,new_tech_I + new_tech_M,Derived
+new_all_firms,float,no,Total new enterprise registrations (all industries excl. sole proprietors),CNRDS_RICE
+invention_patent_grant,float,no,Invention patents granted (preferably by application year),CNIPA / CNRDS_Patent
+hightech_firms,float,no,National high-tech enterprises stock,Torch / Provincial_ST_Dept
+pop_10k,float,yes,City-total population (10k persons),CNRDS_CCSD
+gdp_pc,float,yes,City-total GDP per capita (RMB),CNRDS_CCSD
+college_students_per10k,float,yes,Undergraduate students per 10k population,CNRDS_CCSD
+tertiary_share,float,yes,Tertiary industry share of GDP (%),CNRDS_CCSD
+loan_to_gdp,float,no,Financial institution loan balance / GDP,CNRDS_CCSD
+hsr_open,int,no,High-speed rail dummy (1 if opened by year t),CNRDS_HSR
+is_bsgs,int,yes,1 if Beijing/Shanghai/Guangzhou/Shenzhen (excluded in main spec),Derived
+base_log_gdp_pc,float,yes,Pre-treatment baseline log(gdp_pc) e.g. year 2010,Derived
+base_log_pop,float,yes,Pre-treatment baseline log(pop_10k) e.g. year 2010,Derived
+base_college_per10k,float,yes,Pre-treatment baseline college students per 10k e.g. year 2010,Derived
